@@ -1,60 +1,35 @@
-// Carrusel decorativo: cambia de fotografía cada seis segundos.
+// Carrusel automático de imágenes de fondo
 (function iniciarCarrusel() {
-    const fondos = Array.from(document.querySelectorAll('#inicio .inicio-fondo'));
-    const control = document.getElementById('pausarFondos');
+    const fondos = document.querySelectorAll('.inicio-fondo');
+    const movimientoReducido = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
 
-    if (fondos.length < 2 || !control) {
+    let indice = 0;
+    let temporizador = null;
+
+    if (fondos.length < 2) {
         return;
     }
 
-    const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let indice = 0;
-    let temporizador = null;
-    let pausado = false;
-
-    function mostrar(indiceNuevo) {
-        fondos.forEach((fondo, posicion) => {
-            fondo.classList.toggle('activo', posicion === indiceNuevo);
-        });
-
-        indice = indiceNuevo;
-    }
-
     function siguiente() {
-        // Evita mostrar imágenes que todavía no cargaron o que fallaron.
-        for (let paso = 1; paso < fondos.length; paso++) {
-            const candidato = (indice + paso) % fondos.length;
-            const imagen = fondos[candidato];
+        fondos[indice].classList.remove('activo');
 
-            if (imagen.complete && imagen.naturalWidth > 0) {
-                mostrar(candidato);
-                return;
-            }
-        }
+        indice = (indice + 1) % fondos.length;
+
+        fondos[indice].classList.add('activo');
     }
 
     function actualizarTemporizador() {
-        window.clearInterval(temporizador);
-        temporizador = null;
+        clearInterval(temporizador);
 
-        control.hidden = movimientoReducido.matches;
-        control.textContent = pausado ? 'Reanudar imágenes' : 'Pausar imágenes';
-
-        if (movimientoReducido.matches || pausado || document.hidden) {
-            return;
+        if (!movimientoReducido.matches && !document.hidden) {
+            temporizador = setInterval(siguiente, 6000);
         }
-
-        temporizador = window.setInterval(siguiente, 6000);
     }
-
-    control.addEventListener('click', () => {
-        pausado = !pausado;
-        actualizarTemporizador();
-    });
 
     movimientoReducido.addEventListener('change', actualizarTemporizador);
     document.addEventListener('visibilitychange', actualizarTemporizador);
 
     actualizarTemporizador();
 })();
-

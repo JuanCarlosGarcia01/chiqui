@@ -1,0 +1,45 @@
+--- a/index.html
++++ b/index.html
+@@ -5,6 +5,7 @@
+         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+         <title>Servicios de ingeniería | Energía solar</title>
+         <link href="style.css" rel="stylesheet"/>
++        <link href="inicio.css" rel="stylesheet"/>
+     </head>
+     <body>
+ 
+@@ -25,9 +26,22 @@
+ 
+             <!-- Inicio -->
+             <section class="inicio" id="inicio">
+-                <h2>Bienvenidos</h2>
+-                <p>Servicios de ingeniería y equipamiento para soluciones de energía solar.</p>
+-                <button id="btnContacto">Contactanos</button>
++                <!-- Fotografías decorativas del carrusel -->
++                <div class="inicio-fondos" aria-hidden="true">
++                    <img class="inicio-fondo activo" src="img/inicio/solar-rural.jpg" alt="" fetchpriority="high">
++                    <img class="inicio-fondo" src="img/inicio/instalacion-electrica.jpg" alt="">
++                    <img class="inicio-fondo" src="img/inicio/solar-tejado.jpg" alt="">
++                </div>
++
++                <div class="inicio-contenido">
++                    <h2>Bienvenidos</h2>
++                    <p>Servicios de ingeniería y equipamiento para soluciones de energía solar.</p>
++                    <button id="btnContacto">Contactanos</button>
++                </div>
++
++                <button class="inicio-pausa" id="pausarFondos" type="button" hidden>
++                    Pausar imágenes
++                </button>
+             </section>
+ 
+             <!-- Nosotros -->
+@@ -124,6 +138,8 @@
+         </footer>
+         <script src="catalogo.js"></script>
+         <script src="script.js"></script>
++        <script src="inicio.js"></script>
+         <a class="whatsapp-flotante" href="https://wa.me/5493482333092" rel="noopener noreferrer" target="_blank">WhatsApp · Asesor</a>
+     </body>
+ </html>
++

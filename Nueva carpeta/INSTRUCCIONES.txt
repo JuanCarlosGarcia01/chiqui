@@ -1,0 +1,6 @@
+Prueba local (no publicada)
+
+1. Copiar inicio.css, inicio.js y la carpeta img/inicio a la raíz del proyecto existente. Conservar las otras imágenes y archivos.
+2. Reemplazar index.html únicamente si coincide con la versión del repositorio principal revisada. Si hiciste cambios locales, aplicar solamente las diferencias que muestra cambios-index.patch para no perderlos.
+3. Abrir index.html con Live Server. Verificar fotos, transición cada 6 segundos, pausa/reanudar, contacto y visualización móvil.
+4. Cuando apruebes la prueba, subir los cambios a una rama para revisión. No se modificó main ni Cloudflare.

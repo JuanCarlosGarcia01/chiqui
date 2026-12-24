@@ -1,0 +1,95 @@
+/* Carrusel de fondo de la sección Inicio */
+
+#inicio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background-color: #1f2937;
+}
+
+.inicio-fondos {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.inicio-fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.inicio-fondo.activo {
+    opacity: 1;
+}
+
+/* Capa oscura uniforme: el texto siempre queda en primer plano. */
+#inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(0, 0, 0, 0.60);
+    pointer-events: none;
+}
+
+.inicio-contenido {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.inicio-contenido h2,
+.inicio-contenido p {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.inicio-contenido p {
+    line-height: 1.5;
+}
+
+/* Control discreto para detener el movimiento automático. */
+.inicio-pausa {
+    position: absolute;
+    left: 18px;
+    bottom: 14px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 13px;
+}
+
+.inicio-pausa:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.inicio-pausa[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #inicio {
+        min-height: 400px;
+        padding-bottom: 65px;
+    }
+
+    .inicio-contenido p {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inicio-fondo {
+        transition: none;
+    }
+}
+
